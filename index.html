@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Premium Budget Tracker - Managed Finances for LKR">
+    <title>Budgetly Premium Tracker</title>
+
+    <!-- Modern Font Family: Outfit & Inter from Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@500;700;800&display=swap"
+        rel="stylesheet">
+
+    <!-- Link to our stylesheet -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <!-- Professional Background Animation Blobs -->
+    <div class="bg-blobs">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+    </div>
+
+    <div class="app-container">
+        <!-- Header Section -->
+        <header>
+            <div class="logo-box">💰</div>
+            <h1>Budgetly</h1>
+            <p class="tagline">Smart Budget Tracking for LKR</p>
+        </header>
+
+        <!-- Main Glass Card Container -->
+        <main class="glass-card">
+            <!-- Initial Budget Set Section (Task 01) -->
+            <section id="setup-view" class="view">
+                <div class="input-group">
+                    <label for="initial-budget">Set Your Monthly Budget (LKR)</label>
+                    <input type="number" id="initial-budget" placeholder="Enter amount here..." min="0">
+                </div>
+                <button id="start-btn" class="primary-btn">Initialize Tracking</button>
+            </section>
+
+            <!-- Active Tracker Dashboard (Task 01, 02, 03) -->
+            <section id="dashboard-view" class="view hidden">
+                <div class="balance-card">
+                    <span class="label">Remaining Balance</span>
+                    <div class="balance-value-container">
+                        <span id="display-balance" class="value">0.00 LKR</span>
+                        <span id="low-fund-badge" class="badge hidden">⚠️ Low Funds</span>
+                    </div>
+                </div>
+
+                <div class="expense-section">
+                    <div class="input-group">
+                        <label for="expense-amount">Add Expense (LKR)</label>
+                        <div class="input-with-button">
+                            <input type="number" id="expense-amount" placeholder="e.g. 1500" min="0">
+                            <button id="add-expense-btn" class="accent-btn">+</button>
+                        </div>
+                    </div>
+
+                    <div class="history-section">
+                        <h3>Expense Log</h3>
+                        <ul id="expense-list" class="scrollable">
+                            <li class="empty-state">No transactions yet.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="actions">
+                    <button id="finish-btn" class="secondary-btn">Final Summary</button>
+                    <button id="reset-btn" class="danger-btn">Reset Program</button>
+                </div>
+            </section>
+
+            <!-- Final Summary Modal -->
+            <section id="summary-view" class="view hidden">
+                <div class="summary-container">
+                    <h2>Final Account Summary</h2>
+                    <div class="summary-line"></div>
+                    <div class="stat-grid">
+                        <div class="stat-card">
+                            <span class="stat-label">Initial Budget</span>
+                            <span id="summary-initial" class="stat-value">0.00 LKR</span>
+                        </div>
+                        <div class="stat-card">
+                            <span class="stat-label">Total Spent</span>
+                            <span id="summary-spent" class="stat-value text-spent">0.00 LKR</span>
+                        </div>
+                        <div class="stat-card large">
+                            <span class="stat-label">Remaining Balance</span>
+                            <span id="summary-remaining" class="stat-value text-gradient">0.00 LKR</span>
+                        </div>
+                    </div>
+                    <button id="back-btn" class="outline-btn">Dismiss</button>
+                </div>
+            </section>
+        </main>
+
+        <footer>
+            <p>&copy; 2026 Budgetly Tracker. Built with Premium UX Standards.</p>
+        </footer>
+    </div>
+
+    <!-- Script connection -->
+    <script src="script.js"></script>
+</body>
+
+</html>
